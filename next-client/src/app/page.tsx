@@ -79,8 +79,9 @@ export default function Home() {
             <div
               className="backdrop-blur-md rounded-2xl p-6 shadow-2xl min-h-[500px] cursor-text flex flex-col relative"
               style={{
-                background: isLight ? "rgba(255,255,255,0.9)" : "rgba(24,24,27,0.4)",
+                background: isLight ? "#F4F1DE" : "rgba(24,24,27,0.4)",
                 border: `1px solid var(--border)`,
+                boxShadow: isLight ? "0 18px 48px rgba(13,27,42,0.12)" : undefined,
               }}
             >
               <CollaborativeEditor />

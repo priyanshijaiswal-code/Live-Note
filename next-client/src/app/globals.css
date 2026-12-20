@@ -79,19 +79,19 @@ html.theme-midnight {
 
 /* Light */
 html.theme-light {
-  --bg: #f8f9fb;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f2f4f7;
-  --bg-hover: rgba(0,0,0,0.04);
-  --bg-glass: rgba(255,255,255,0.7);
-  --border: rgba(0,0,0,0.08);
-  --border-strong: #e2e5ea;
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #9ca3af;
-  --sidebar-bg: rgba(248,249,251,0.85);
-  --accent-color: #7c3aed;
-  --scrollbar-thumb: rgba(0,0,0,0.15);
+  --bg: #D4C4A8;
+  --bg-surface: #F4F1DE;
+  --bg-elevated: #E8DFC9;
+  --bg-hover: rgba(65,90,119,0.08);
+  --bg-glass: rgba(244,241,222,0.92);
+  --border: rgba(27,38,59,0.12);
+  --border-strong: rgba(27,38,59,0.18);
+  --text-primary: #0D1B2A;
+  --text-secondary: #415A77;
+  --text-muted: #778D7A;
+  --sidebar-bg: #F4F1DE;
+  --accent-color: #778D7A;
+  --scrollbar-thumb: rgba(27,38,59,0.2);
 }
 
 /* ── Base styles that use CSS vars ── */
@@ -131,8 +131,7 @@ body {
 
 /* Light mode overrides for hardcoded bg classes */
 html.theme-light .bg-\[\#09090b\],
-html.theme-light .bg-\[\#121214\],
-html.theme-light .bg-gradient-to-br {
+html.theme-light .bg-\[\#121214\] {
   background: var(--bg) !important;
 }
 
@@ -142,6 +141,16 @@ html.theme-light .text-white {
 
 html.theme-light .text-gray-400 {
   color: var(--text-secondary) !important;
+}
+
+html.theme-light .text-gray-300,
+html.theme-light .text-gray-200 {
+  color: #1B263B !important;
+}
+
+html.theme-light .text-gray-500,
+html.theme-light .text-gray-600 {
+  color: #778D7A !important;
 }
 
 html.theme-light .bg-white\/5,

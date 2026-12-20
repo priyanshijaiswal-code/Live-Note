@@ -24,7 +24,7 @@ const TOOLBAR_GROUPS: ToolbarButton[][] = [
     { icon: <Italic size={14} />, command: "italic", title: "Italic (Ctrl+I)" },
     { icon: <Underline size={14} />, command: "underline", title: "Underline (Ctrl+U)" },
     { icon: <Strikethrough size={14} />, command: "strikeThrough", title: "Strikethrough" },
-    { icon: <Highlighter size={14} />, command: "hiliteColor", arg: "#4c1d95", title: "Highlight" },
+    { icon: <Highlighter size={14} />, command: "hiliteColor", arg: "#D4C4A8", title: "Highlight" },
   ],
   [
     { icon: <Heading1 size={14} />, command: "formatBlock", arg: "H1", title: "Heading 1" },
@@ -118,7 +118,7 @@ export default function CollaborativeEditor() {
     });
 
     return () => { socket.disconnect(); };
-  }, [user]);
+  }, [activeNoteId, user]);
 
   const saveContent = useCallback((html: string) => {
     if (!activeNoteId || !user?.token) return;
@@ -149,7 +149,7 @@ export default function CollaborativeEditor() {
         console.error("Failed to save note", err);
       }
     }, 1200);
-  }, [activeNoteId, user]);
+  }, [activeNoteId, notes, setNotes, user]);
 
   // Word count derived from editor content
   const [wordCount, setWordCount] = useState(0);
@@ -199,7 +199,7 @@ export default function CollaborativeEditor() {
       </div>
 
       {/* Rich Text Toolbar */}
-      <div className="flex items-center gap-1 px-3 py-2 border-b border-white/5 flex-wrap shrink-0">
+      <div className="flex items-center gap-1 px-3 py-2 border-b border-[#1B263B]/10 flex-wrap shrink-0">
         {TOOLBAR_GROUPS.map((group, gi) => (
           <div key={gi} className="flex items-center gap-0.5">
             {group.map((btn) => (
@@ -210,13 +210,13 @@ export default function CollaborativeEditor() {
                   e.preventDefault(); // prevent focus loss
                   execFormat(btn.command, btn.arg);
                 }}
-                className="p-1.5 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-150 active:scale-90"
+                className="p-1.5 rounded-md text-[#415A77] hover:text-[#0D1B2A] hover:bg-[#778D7A]/15 transition-all duration-150 active:scale-90"
               >
                 {btn.icon}
               </button>
             ))}
             {gi < TOOLBAR_GROUPS.length - 1 && (
-              <div className="w-px h-4 bg-white/10 mx-1" />
+              <div className="w-px h-4 bg-[#1B263B]/15 mx-1" />
             )}
           </div>
         ))}
@@ -235,21 +235,21 @@ export default function CollaborativeEditor() {
             fontSize: `${settings.fontSize}px`,
             lineHeight: settings.lineHeight === "normal" ? "1.5" : settings.lineHeight === "relaxed" ? "1.8" : "2.2",
           }}
-          className="w-full h-full min-h-[300px] bg-transparent outline-none text-gray-200 text-base leading-relaxed px-4 py-4
-            [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:text-white [&_h1]:mb-3 [&_h1]:mt-2
-            [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_h2]:mb-2 [&_h2]:mt-2
-            [&_blockquote]:border-l-4 [&_blockquote]:border-purple-500 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-400 [&_blockquote]:my-3
-            [&_pre]:bg-[#0d0d0f] [&_pre]:rounded-lg [&_pre]:px-4 [&_pre]:py-3 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:text-cyan-300 [&_pre]:my-3 [&_pre]:border [&_pre]:border-white/10 [&_pre]:overflow-x-auto
+          className="w-full h-full min-h-[300px] bg-transparent outline-none text-[#1B263B] text-base leading-relaxed px-4 py-4
+            [&_h1]:text-3xl [&_h1]:font-serif [&_h1]:font-bold [&_h1]:text-[#0D1B2A] [&_h1]:mb-3 [&_h1]:mt-2
+            [&_h2]:text-2xl [&_h2]:font-serif [&_h2]:font-semibold [&_h2]:text-[#0D1B2A] [&_h2]:mb-2 [&_h2]:mt-2
+            [&_blockquote]:border-l-4 [&_blockquote]:border-[#778D7A] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-[#415A77] [&_blockquote]:my-3
+            [&_pre]:bg-[#1B263B] [&_pre]:rounded-lg [&_pre]:px-4 [&_pre]:py-3 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:text-[#F4F1DE] [&_pre]:my-3 [&_pre]:border [&_pre]:border-[#415A77] [&_pre]:overflow-x-auto
             [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_ul]:my-2
             [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-1 [&_ol]:my-2
-            [&_li]:text-gray-300
-            [&_strong]:font-bold [&_strong]:text-white
-            [&_em]:italic [&_em]:text-gray-300
+            [&_li]:text-[#1B263B]
+            [&_strong]:font-bold [&_strong]:text-[#0D1B2A]
+            [&_em]:italic [&_em]:text-[#415A77]
             [&_u]:underline [&_u]:underline-offset-2
             [&_s]:line-through [&_s]:text-gray-500
-            [&_a]:text-purple-400 [&_a]:underline [&_a]:hover:text-purple-300
-            [&_hr]:border-white/10 [&_hr]:my-4
-            empty:before:content-[attr(data-placeholder)] empty:before:text-gray-600 empty:before:pointer-events-none empty:before:select-none"
+            [&_a]:text-[#415A77] [&_a]:underline [&_a]:hover:text-[#778D7A]
+            [&_hr]:border-[#1B263B]/15 [&_hr]:my-4
+            empty:before:content-[attr(data-placeholder)] empty:before:text-[#778D7A] empty:before:pointer-events-none empty:before:select-none"
         />
       </div>
 
@@ -267,7 +267,7 @@ export default function CollaborativeEditor() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="absolute bottom-4 left-4 flex items-center space-x-2 text-xs text-purple-400 bg-purple-900/40 px-3 py-1.5 rounded-full border border-purple-500/30 shadow-[0_0_15px_rgba(176,38,255,0.2)] pointer-events-none"
+            className="absolute bottom-4 left-4 flex items-center space-x-2 text-xs text-[#415A77] bg-[#E8DFC9] px-3 py-1.5 rounded-full border border-[#778D7A]/30 pointer-events-none"
           >
             <span className="flex space-x-1">
               <span className="animate-pulse inline-block">●</span>

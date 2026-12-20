@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useAppStore } from "@/store/useAppStore";
-import { Sparkles, MessageSquare, X, Send, Loader2, User, Trash2 } from "lucide-react";
+import { BookOpen, MessageSquare, X, Send, Loader2, User, Trash2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface ChatMessage {
@@ -37,7 +37,7 @@ export default function RightPanel() {
   const [messages, setMessages] = useState<ChatMessage[]>([{
     id: 'intro',
     role: 'ai',
-    content: "Hello! I'm your AI assistant. I can summarize this note, extract action items, or answer questions. Let's make this note amazing! ✨"
+    content: "Need a hand with this note? I can help summarize it, find action items, or work through an idea."
   }]);
   const [aiInput, setAiInput] = useState("");
   const [isAiLoading, setIsAiLoading] = useState(false);
@@ -163,23 +163,23 @@ export default function RightPanel() {
           <div className="flex flex-col h-full w-[320px]">
             
             {/* Header Tabs */}
-            <div className="flex items-center justify-between p-4 border-b border-white/10 shrink-0">
+            <div className="flex items-center justify-between p-4 border-b border-[#1B263B]/10 shrink-0">
               <div className="flex space-x-6">
                 <button 
                   onClick={() => setActiveTab('ai')}
-                  className={`text-sm font-semibold flex items-center space-x-1.5 transition-all duration-200 ${activeTab === 'ai' ? 'text-purple-400' : 'text-gray-500 hover:text-gray-300'}`}
+                  className={`text-sm font-semibold flex items-center space-x-1.5 transition-all duration-200 ${activeTab === 'ai' ? 'text-[#415A77]' : 'text-gray-500 hover:text-gray-300'}`}
                 >
-                  <Sparkles size={16} className={activeTab === 'ai' ? 'text-purple-400' : 'text-gray-500'} />
-                  <span>AI</span>
+                  <BookOpen size={16} className={activeTab === 'ai' ? 'text-[#778D7A]' : 'text-gray-500'} />
+                  <span>Writing help</span>
                 </button>
                 <button 
                   onClick={() => setActiveTab('comments')}
-                  className={`text-sm font-semibold flex items-center space-x-1.5 transition-all duration-200 ${activeTab === 'comments' ? 'text-purple-400' : 'text-gray-500 hover:text-gray-300'}`}
+                  className={`text-sm font-semibold flex items-center space-x-1.5 transition-all duration-200 ${activeTab === 'comments' ? 'text-[#415A77]' : 'text-gray-500 hover:text-gray-300'}`}
                 >
-                  <MessageSquare size={16} className={activeTab === 'comments' ? 'text-purple-400' : 'text-gray-500'} />
+                  <MessageSquare size={16} className={activeTab === 'comments' ? 'text-[#778D7A]' : 'text-gray-500'} />
                   <span>Comments</span>
                   {comments.length > 0 && (
-                    <span className="bg-purple-500/20 text-purple-400 text-[10px] px-1.5 rounded-full border border-purple-500/30">
+                    <span className="bg-[#778D7A]/15 text-[#415A77] text-[10px] px-1.5 rounded-full border border-[#778D7A]/30">
                         {comments.length}
                     </span>
                   )}
@@ -207,31 +207,31 @@ export default function RightPanel() {
                   >
                     <div className="flex-1 flex flex-col justify-end space-y-3">
                       {messages.map((msg) => (
-                        <div key={msg.id} className={`p-3 rounded-xl text-sm ${msg.role === 'ai' ? 'bg-purple-900/20 border border-purple-500/30 text-purple-200' : 'bg-white/10 text-gray-200 self-end ml-8'}`}>
+                        <div key={msg.id} className={`p-3 rounded-xl text-sm ${msg.role === 'ai' ? 'bg-[#E8DFC9] border border-[#778D7A]/20 text-[#1B263B]' : 'bg-[#778D7A]/15 text-[#1B263B] self-end ml-8'}`}>
                           <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
                         </div>
                       ))}
                       
                       {isAiLoading && (
-                        <div className="p-3 rounded-xl bg-purple-900/10 border border-purple-500/20 text-sm self-start flex items-center space-x-2">
-                          <Loader2 size={14} className="text-purple-400 animate-spin" />
-                          <span className="text-purple-300">AI is thinking...</span>
+                        <div className="p-3 rounded-xl bg-[#E8DFC9] border border-[#778D7A]/20 text-sm self-start flex items-center space-x-2">
+                          <Loader2 size={14} className="text-[#778D7A] animate-spin" />
+                          <span className="text-[#415A77]">Working on it...</span>
                         </div>
                       )}
                     </div>
                     
-                    <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-white/5 shrink-0">
+                    <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-[#1B263B]/10 shrink-0">
                       <button 
                         onClick={() => handleAISubmit('summarize', { noteId: activeNoteId })}
                         disabled={isAiLoading || !activeNoteId}
-                        className="bg-white/5 hover:bg-purple-500/20 text-[10px] uppercase font-bold tracking-wider py-2 px-3 rounded-lg border border-white/5 hover:border-purple-500/50 transition disabled:opacity-50"
+                        className="bg-[#E8DFC9] hover:bg-[#D4C4A8]/60 text-[10px] uppercase font-bold tracking-wider py-2 px-3 rounded-lg border border-[#1B263B]/10 hover:border-[#778D7A]/50 transition disabled:opacity-50"
                       >
                         Summarize
                       </button>
                       <button 
                         onClick={() => handleAISubmit('action-items', { noteId: activeNoteId })}
                         disabled={isAiLoading || !activeNoteId}
-                        className="bg-white/5 hover:bg-pink-500/20 text-[10px] uppercase font-bold tracking-wider py-2 px-3 rounded-lg border border-white/5 hover:border-pink-500/50 transition disabled:opacity-50"
+                        className="bg-[#E8DFC9] hover:bg-[#D4C4A8]/60 text-[10px] uppercase font-bold tracking-wider py-2 px-3 rounded-lg border border-[#1B263B]/10 hover:border-[#778D7A]/50 transition disabled:opacity-50"
                       >
                         Actions
                       </button>
@@ -252,7 +252,7 @@ export default function RightPanel() {
                         </div>
                     ) : isCommentsLoading && comments.length === 0 ? (
                         <div className="flex-1 flex items-center justify-center">
-                            <Loader2 size={24} className="text-purple-500 animate-spin" />
+                            <Loader2 size={24} className="text-[#778D7A] animate-spin" />
                         </div>
                     ) : comments.length === 0 ? (
                         <div className="flex-1 flex flex-col items-center justify-center text-center p-6 space-y-3">
@@ -272,7 +272,7 @@ export default function RightPanel() {
                                     className="group relative bg-white/5 rounded-xl p-3 border border-white/5 hover:border-white/10 transition"
                                 >
                                     <div className="flex items-center space-x-2 mb-2">
-                                        <div className="w-6 h-6 rounded-full bg-purple-500/20 flex items-center justify-center text-[10px] font-bold text-purple-400 border border-purple-500/30 overflow-hidden">
+                                        <div className="w-6 h-6 rounded-full bg-[#778D7A]/15 flex items-center justify-center text-[10px] font-bold text-[#415A77] border border-[#778D7A]/30 overflow-hidden">
                                             {c.user_id.avatar ? <img src={c.user_id.avatar} alt="" className="w-full h-full object-cover" /> : <User size={12} />}
                                         </div>
                                         <span className="text-[11px] font-semibold text-gray-300">{c.user_id.name}</span>
@@ -301,7 +301,7 @@ export default function RightPanel() {
             </div>
 
             {/* Bottom Input */}
-            <div className="p-4 border-t border-white/10 shrink-0 bg-black/20 backdrop-blur-md">
+            <div className="p-4 border-t border-[#1B263B]/10 shrink-0 bg-[#F4F1DE]/90">
               <div className="relative">
                 <input 
                   type="text" 
@@ -312,14 +312,14 @@ export default function RightPanel() {
                         activeTab === 'ai' ? handleSendAiMessage() : handlePostComment();
                     }
                   }}
-                  placeholder={activeTab === 'ai' ? "Ask AI anything..." : "Write a comment..."} 
+                  placeholder={activeTab === 'ai' ? "Ask about this note..." : "Write a comment..."}
                   disabled={activeTab === 'ai' ? isAiLoading : isCommentsLoading}
-                  className="w-full bg-black/40 border border-[#27272a] rounded-xl py-2 pl-3 pr-10 text-sm focus:outline-none focus:border-purple-500 transition shadow-inner disabled:opacity-50 placeholder:text-gray-600"
+                  className="w-full bg-[#E8DFC9] border border-[#1B263B]/15 rounded-xl py-2 pl-3 pr-10 text-sm text-[#0D1B2A] focus:outline-none focus:border-[#778D7A] transition disabled:opacity-50 placeholder:text-[#778D7A]"
                 />
                 <button 
                   onClick={activeTab === 'ai' ? handleSendAiMessage : handlePostComment}
                   disabled={activeTab === 'ai' ? (isAiLoading || !aiInput.trim()) : (isCommentsLoading || !commentInput.trim() || !activeNoteId)}
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1.5 bg-purple-600 hover:bg-purple-500 rounded-lg transition shadow-[0_0_10px_rgba(176,38,255,0.4)] disabled:opacity-50 disabled:shadow-none"
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1.5 bg-[#778D7A] hover:bg-[#415A77] rounded-lg transition disabled:opacity-50"
                 >
                     {(isAiLoading || isCommentsLoading) ? <Loader2 size={14} className="text-white animate-spin" /> : <Send size={14} className="text-white" />}
                 </button>

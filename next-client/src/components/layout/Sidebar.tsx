@@ -167,11 +167,11 @@ export default function Sidebar() {
         onClick={() => { if (!isRenaming) setActiveNoteId(note._id); }}
         className={`group relative flex items-center gap-2 px-2 py-2 rounded-lg cursor-pointer transition-all duration-150 ${
           isActive
-            ? "bg-purple-500/20 border border-purple-500/30 shadow-[0_0_10px_rgba(176,38,255,0.1)]"
+            ? "bg-[#778D7A]/15 border border-[#778D7A]/30"
             : "hover:bg-white/5 border border-transparent"
         }`}
       >
-        <FileText size={14} className={isActive ? "text-purple-400 shrink-0" : "text-gray-500 shrink-0"} />
+        <FileText size={14} className={isActive ? "text-[#415A77] shrink-0" : "text-gray-500 shrink-0"} />
 
         {isRenaming ? (
           <div className="flex-1 flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
@@ -188,7 +188,7 @@ export default function Sidebar() {
         ) : (
           <>
             <div className="flex-1 min-w-0">
-              <p className={`text-xs font-medium truncate ${isActive ? "text-purple-200" : "text-gray-300"}`}>
+                  <p className={`text-xs font-medium truncate ${isActive ? "text-[#0D1B2A]" : "text-gray-300"}`}>
                 {note.title || "Untitled Note"}
               </p>
               <p className="text-[10px] text-gray-600 mt-0.5">
@@ -258,10 +258,10 @@ export default function Sidebar() {
             {/* Header */}
             <div className={`flex items-center justify-between border-b border-white/5 ${compact ? 'p-3 pb-2' : 'p-4 pb-3'}`}>
               <div className="flex items-center space-x-2.5">
-                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center glow-purple shrink-0">
-                  <span className="font-bold text-white text-sm">N</span>
+                <div className="w-7 h-7 rounded-lg bg-[#778D7A] flex items-center justify-center shrink-0">
+                    <span className="font-serif font-bold text-[#F4F1DE] text-sm">N</span>
                 </div>
-                <h1 className="text-base font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500">
+                  <h1 className="text-base font-serif font-bold text-[#0D1B2A]">
                   Live Note
                 </h1>
               </div>
@@ -276,7 +276,7 @@ export default function Sidebar() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search notes..."
-                  className="w-full pl-8 pr-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-gray-300 placeholder:text-gray-600 focus:outline-none focus:border-purple-500/50 focus:bg-white/8 transition"
+                  className="w-full pl-8 pr-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-[#1B263B] placeholder:text-gray-600 focus:outline-none focus:border-[#778D7A]/60 focus:bg-white/8 transition"
                 />
                 {search && (
                   <button onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-600 hover:text-gray-400 transition">
@@ -289,7 +289,7 @@ export default function Sidebar() {
             {/* User Card */}
             <div className={compact ? 'px-2 pb-2' : 'px-3 pb-3'}>
               <div className="flex items-center gap-2 p-2 rounded-lg bg-white/5 hover:bg-white/8 transition cursor-pointer border border-white/8">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-[10px] font-bold text-white shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#778D7A] flex items-center justify-center text-[10px] font-bold text-[#F4F1DE] shrink-0">
                   {user?.name?.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) || "?"}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -306,9 +306,9 @@ export default function Sidebar() {
               <div className="space-y-0.5">
                 <button
                   onClick={() => createNote()}
-                  className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-purple-500/10 hover:border-purple-500/20 border border-transparent transition text-xs font-medium group"
+                  className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-400 hover:text-[#0D1B2A] hover:bg-[#778D7A]/10 hover:border-[#778D7A]/20 border border-transparent transition text-xs font-medium group"
                 >
-                  <Plus size={14} className="group-hover:text-purple-400 transition" />
+                  <Plus size={14} className="group-hover:text-[#415A77] transition" />
                   New Note
                 </button>
                 <button className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 border border-transparent transition text-xs font-medium"
@@ -335,7 +335,7 @@ export default function Sidebar() {
                     >
                       {[{ name: "Personal", count: 3 }, { name: "Work", count: 5 }, { name: "Archive", count: 1 }].map((f) => (
                         <div key={f.name} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 cursor-pointer transition group">
-                          <Folder size={13} className="text-cyan-500/70 group-hover:text-cyan-400" />
+                          <Folder size={13} className="text-[#778D7A] group-hover:text-[#415A77]" />
                           <span className="text-xs flex-1">{f.name}</span>
                           <span className="text-[10px] text-gray-600">{f.count}</span>
                         </div>
@@ -419,7 +419,7 @@ export default function Sidebar() {
                         }}
                         className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border transition-all ${
                           active
-                            ? "bg-purple-500/20 border-purple-500/50 text-purple-300"
+                            ? "bg-[#778D7A]/15 border-[#778D7A]/50 text-[#415A77]"
                             : "border-white/10 text-gray-500 hover:text-gray-300 hover:border-white/20"
                         }`}
                       >
@@ -454,18 +454,18 @@ export default function Sidebar() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.1 }}
                 style={{ position: "fixed", top: contextMenu.y, left: contextMenu.x, zIndex: 9999 }}
-                className="bg-[#1c1c1f] border border-white/10 rounded-xl shadow-2xl py-1 min-w-[160px] overflow-hidden"
+                className="bg-[#F4F1DE] border border-[#1B263B]/15 rounded-xl shadow-xl py-1 min-w-[160px] overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
                   onClick={() => startRename(contextMenu.note)}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-gray-300 hover:bg-white/8 hover:text-white transition"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-gray-300 hover:bg-[#778D7A]/10 hover:text-[#0D1B2A] transition"
                 >
                   <Pencil size={13} className="text-blue-400" /> Rename
                 </button>
                 <button
                   onClick={() => toggleFavorite(contextMenu.note._id)}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-gray-300 hover:bg-white/8 hover:text-white transition"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-gray-300 hover:bg-[#778D7A]/10 hover:text-[#0D1B2A] transition"
                 >
                   <Star size={13} className="text-yellow-400" fill={favorites.has(contextMenu.note._id) ? "currentColor" : "none"} />
                   {favorites.has(contextMenu.note._id) ? "Unfavorite" : "Add to Favorites"}

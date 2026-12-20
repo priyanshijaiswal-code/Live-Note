@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="theme-dark">
+    <html lang="en" className="theme-light">
       <body className={`${inter.className} h-screen w-screen flex text-gray-100 overflow-hidden`}>
         <ThemeApplier />
         <MotionProvider>

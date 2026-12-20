@@ -31,10 +31,10 @@ export default function ThemeApplier() {
     // Font size on body
     document.body.style.fontSize = `${settings.fontSize}px`;
 
-    // Update body text/bg for light mode
+    // Keep the paper palette in sync with the selected theme.
     if (settings.theme === "light") {
-      document.body.style.color = "#111827";
-      document.body.style.background = "#f8f9fb";
+      document.body.style.color = "#0D1B2A";
+      document.body.style.background = "#D4C4A8";
     } else {
       document.body.style.color = "";
       document.body.style.background = "";

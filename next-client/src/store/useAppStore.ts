@@ -41,7 +41,7 @@ export interface Settings {
 }
 
 const DEFAULT_SETTINGS: Settings = {
-  theme: 'dark',
+  theme: 'light',
   accentColor: '#778D7A',
   fontSize: 16,
   reducedMotion: false,
@@ -84,7 +84,19 @@ const loadPersistedSettings = (): Settings => {
   if (typeof window === 'undefined') return DEFAULT_SETTINGS;
   try {
     const saved = localStorage.getItem('livenotes_prefs');
-    return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
+    if (!saved) {
+      localStorage.setItem('livenotes_warm_theme_migrated', 'true');
+      return DEFAULT_SETTINGS;
+    }
+    const settings = { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+    if (!localStorage.getItem('livenotes_warm_theme_migrated')) {
+      settings.theme = 'light';
+      if (settings.accentColor === '#b026ff' || settings.accentColor === '#778D7A') {
+        settings.accentColor = '#778D7A';
+      }
+      localStorage.setItem('livenotes_warm_theme_migrated', 'true');
+    }
+    return settings;
   } catch { return DEFAULT_SETTINGS; }
 };
 
