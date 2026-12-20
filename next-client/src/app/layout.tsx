@@ -9,6 +9,9 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Live Notes - Real-Time Collaborative Workspace",
   description: "A futuristic real-time collaborative notes application.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

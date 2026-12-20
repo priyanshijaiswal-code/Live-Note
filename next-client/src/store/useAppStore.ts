@@ -42,7 +42,7 @@ export interface Settings {
 
 const DEFAULT_SETTINGS: Settings = {
   theme: 'dark',
-  accentColor: '#b026ff',
+  accentColor: '#778D7A',
   fontSize: 16,
   reducedMotion: false,
   compactSidebar: false,
@@ -130,6 +130,22 @@ export const useAppStore = create<AppState>((set, get) => ({
   fetchNotes: async () => {
     const { user } = get();
     if (!user?.token) return;
+    if (user.token === 'demo-token') {
+      const saved = localStorage.getItem('livenotes_demo_notes');
+      const demoNotes: Note[] = saved ? JSON.parse(saved) : [
+        {
+          _id: 'welcome-note',
+          title: 'Welcome to LiveNote',
+          content: '<h1>Welcome to LiveNote</h1><p>Start writing, formatting, and organizing your ideas here.</p>',
+          owner: user.id,
+          collaborators: [],
+          updatedAt: new Date().toISOString(),
+        },
+      ];
+      localStorage.setItem('livenotes_demo_notes', JSON.stringify(demoNotes));
+      set({ notes: demoNotes, activeNoteId: demoNotes[0]._id });
+      return;
+    }
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/notes`, {
         headers: { Authorization: `Bearer ${user.token}` }
@@ -145,6 +161,20 @@ export const useAppStore = create<AppState>((set, get) => ({
   createNote: async (title = 'Untitled Note') => {
     const { user, notes } = get();
     if (!user?.token) return null;
+    if (user.token === 'demo-token') {
+      const newNote: Note = {
+        _id: `note-${Date.now()}`,
+        title,
+        content: '',
+        owner: user.id,
+        collaborators: [],
+        updatedAt: new Date().toISOString(),
+      };
+      const nextNotes = [newNote, ...notes];
+      localStorage.setItem('livenotes_demo_notes', JSON.stringify(nextNotes));
+      set({ notes: nextNotes, activeNoteId: newNote._id });
+      return newNote._id;
+    }
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/notes`, {
         method: 'POST',

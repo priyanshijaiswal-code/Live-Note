@@ -210,12 +210,12 @@ export default function AuthPage() {
   ];
 
   return (
-    <div className="fixed inset-0 overflow-y-auto bg-[#09090b]">
+    <div className="fixed inset-0 overflow-y-auto bg-[#0D1B2A]">
       {/* Background Orbs */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/15 rounded-full blur-[140px] animate-pulse" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-pink-600/12 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: "1.4s" }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-600/6 rounded-full blur-[200px]" />
+        <div className="absolute top-[-12%] left-[-8%] w-[520px] h-[520px] bg-[#415A77]/30 rounded-full blur-[150px]" />
+        <div className="absolute bottom-[-18%] right-[-6%] w-[460px] h-[460px] bg-[#778D7A]/25 rounded-full blur-[150px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[640px] bg-[#D4C4A8]/5 rounded-full blur-[180px]" />
       </div>
 
       <div className="min-h-full flex items-center justify-center py-12">
@@ -228,18 +228,18 @@ export default function AuthPage() {
           className="flex-1 hidden md:flex flex-col"
         >
           <div className="flex items-center gap-3 mb-10">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-[0_0_20px_rgba(176,38,255,0.5)]">
+            <div className="w-11 h-11 rounded-xl bg-[#778D7A] flex items-center justify-center shadow-[0_12px_35px_rgba(119,141,122,0.28)]">
               <FileText size={20} className="text-white" />
             </div>
-            <span className="text-2xl font-bold text-white tracking-tight">Live<span className="text-purple-400">Note</span></span>
+            <span className="text-2xl font-bold text-[#F4F1DE] tracking-tight">Live<span className="text-[#778D7A]">Note</span></span>
           </div>
           <h1 className="text-5xl font-extrabold text-white leading-tight mb-4">
             Your workspace,{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="text-[#778D7A]">
               supercharged.
             </span>
           </h1>
-          <p className="text-gray-400 text-lg mb-10 leading-relaxed">
+          <p className="text-[#D4C4A8]/80 text-lg mb-10 leading-relaxed">
             Collaborate in real-time, get AI assistance, and never miss an action item again.
           </p>
           <div className="space-y-3.5">
@@ -248,8 +248,8 @@ export default function AuthPage() {
                 transition={{ delay: 0.1 * i + 0.3, duration: 0.4 }}
                 className="flex items-center gap-3 text-gray-300"
               >
-                <div className="w-7 h-7 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">{f.icon}</div>
-                <span className="text-sm">{f.text}</span>
+                <div className="w-8 h-8 rounded-lg bg-[#415A77]/60 flex items-center justify-center text-[#D4C4A8] shrink-0">{f.icon}</div>
+                <span className="text-sm text-[#F4F1DE]/80">{f.text}</span>
               </motion.div>
             ))}
           </div>
