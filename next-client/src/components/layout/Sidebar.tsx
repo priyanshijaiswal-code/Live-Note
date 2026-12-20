@@ -102,6 +102,11 @@ export default function Sidebar() {
       setRenamingId(null);
       return;
     }
+    if (user.token === "demo-token") {
+      setNotes(notes.map((n) => n._id === renamingId ? { ...n, title: renameValue.trim(), updatedAt: new Date().toISOString() } : n));
+      setRenamingId(null);
+      return;
+    }
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/notes/${renamingId}`, {
         method: "PUT",
@@ -122,6 +127,12 @@ export default function Sidebar() {
     setContextMenu(null);
     if (!user?.token) return;
     if (!confirm(`Delete "${note.title}"? This cannot be undone.`)) return;
+    if (user.token === "demo-token") {
+      const updated = notes.filter((n) => n._id !== note._id);
+      setNotes(updated);
+      if (activeNoteId === note._id) setActiveNoteId(updated[0]?._id || null);
+      return;
+    }
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/notes/${note._id}`, {
         method: "DELETE",

@@ -116,7 +116,13 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   setUser: (user) => { persistUser(user); set({ user }); },
   logout: () => { persistUser(null); set({ user: null, notes: [], activeNoteId: null }); },
-  setNotes: (notes) => set({ notes }),
+  setNotes: (notes) => {
+    const { user } = get();
+    if (user?.token === 'demo-token') {
+      localStorage.setItem('livenotes_demo_notes', JSON.stringify(notes));
+    }
+    set({ notes });
+  },
   setActiveNoteId: (id) => set({ activeNoteId: id }),
   toggleSidebar: () => set((state) => ({ isSidebarOpen: !state.isSidebarOpen })),
   toggleRightPanel: () => set((state) => ({ isRightPanelOpen: !state.isRightPanelOpen })),

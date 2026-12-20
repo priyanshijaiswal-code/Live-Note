@@ -203,10 +203,10 @@ export default function AuthPage() {
   const strength = mode === "register" ? getPasswordStrength(password) : null;
 
   const features = [
-    { icon: <Zap size={15} />, text: "Real-time collaboration with live cursors" },
-    { icon: <FileText size={15} />, text: "AI-powered writing assistant built-in" },
-    { icon: <Users size={15} />, text: "Share & co-edit with your entire team" },
-    { icon: <Sparkles size={15} />, text: "Beautiful themes & focus mode" },
+    { icon: <Zap size={15} />, text: "Fast, focused writing" },
+    { icon: <FileText size={15} />, text: "Rich notes and organized folders" },
+    { icon: <Users size={15} />, text: "Easy sharing and collaboration" },
+    { icon: <Sparkles size={15} />, text: "Light themes and focus mode" },
   ];
 
   return (
@@ -233,14 +233,12 @@ export default function AuthPage() {
             </div>
             <span className="text-2xl font-bold text-[#F4F1DE] tracking-tight">Live<span className="text-[#778D7A]">Note</span></span>
           </div>
-          <h1 className="text-5xl font-extrabold text-white leading-tight mb-4">
-            Your workspace,{" "}
-            <span className="text-[#778D7A]">
-              supercharged.
-            </span>
+          <h1 className="text-5xl font-serif font-bold text-[#F4F1DE] leading-[1.08] mb-5">
+            A quiet place for
+            <span className="block text-[#778D7A]">your brightest ideas.</span>
           </h1>
-          <p className="text-[#D4C4A8]/80 text-lg mb-10 leading-relaxed">
-            Collaborate in real-time, get AI assistance, and never miss an action item again.
+          <p className="text-[#D4C4A8]/80 text-lg mb-10 leading-relaxed max-w-md">
+            Write freely, keep related thoughts together, and find everything when you need it.
           </p>
           <div className="space-y-3.5">
             {features.map((f, i) => (
@@ -263,7 +261,7 @@ export default function AuthPage() {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-500">Trusted by <span className="text-gray-300 font-semibold">10,000+</span> teams worldwide</p>
+            <p className="text-xs text-[#D4C4A8]/60">Private by default. Simple by design.</p>
           </div>
         </motion.div>
 
@@ -273,7 +271,7 @@ export default function AuthPage() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="w-full md:max-w-sm"
         >
-          <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-7 shadow-[0_8px_60px_rgba(0,0,0,0.6)]">
+          <div className="bg-[#F4F1DE]/[0.07] backdrop-blur-xl border border-[#D4C4A8]/20 rounded-[20px] p-7 shadow-[0_20px_70px_rgba(5,12,20,0.28)]">
 
             {/* Mode tabs */}
             <div className="bg-white/5 rounded-xl p-1 flex mb-6 border border-white/10">
@@ -281,7 +279,7 @@ export default function AuthPage() {
                 <button key={m} onClick={() => { setMode(m); setError(""); setSuccess(""); }}
                   className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all duration-200 ${
                     mode === m
-                      ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-[0_0_15px_rgba(176,38,255,0.4)]"
+                      ? "bg-[#778D7A] text-[#F4F1DE] shadow-[0_5px_18px_rgba(119,141,122,0.22)]"
                       : "text-gray-400 hover:text-white"
                   }`}
                 >
@@ -334,7 +332,7 @@ export default function AuthPage() {
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-purple-500/60 focus:ring-1 focus:ring-purple-500/40 transition mb-3" />
                   <button
                     onClick={() => { setSuccess("Reset link sent! (Demo: check your email in production)"); setForgotPassword(false); }}
-                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-semibold py-2.5 rounded-xl transition hover:opacity-90"
+                    className="w-full bg-[#778D7A] text-[#F4F1DE] text-sm font-semibold py-2.5 rounded-xl transition hover:bg-[#415A77]"
                   >Send Reset Link</button>
                   <button onClick={() => setForgotPassword(false)} className="w-full mt-2 text-xs text-gray-500 hover:text-gray-300 transition py-1">← Back to Sign In</button>
                 </motion.div>
@@ -365,7 +363,7 @@ export default function AuthPage() {
                   <div className="flex items-center justify-between mb-1">
                     <label className="block text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Password</label>
                     {mode === "login" && (
-                      <button type="button" onClick={() => setForgotPassword(true)} className="text-[10px] text-purple-400 hover:text-purple-300 transition">Forgot password?</button>
+                      <button type="button" onClick={() => setForgotPassword(true)} className="text-[10px] text-[#778D7A] hover:text-[#D4C4A8] transition">Forgot password?</button>
                     )}
                   </div>
                   <div className="relative">
@@ -397,7 +395,7 @@ export default function AuthPage() {
                         <input type={showConfirmPassword ? "text" : "password"} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required={mode === "register"}
                           placeholder="••••••••"
                           className={`w-full bg-white/5 border rounded-xl px-4 py-2.5 pr-10 text-white placeholder:text-gray-600 text-sm focus:outline-none focus:ring-1 transition ${
-                            confirmPassword && confirmPassword !== password ? "border-red-500/50 focus:ring-red-500/40" : "border-white/10 focus:border-purple-500/60 focus:ring-purple-500/40"
+                            confirmPassword && confirmPassword !== password ? "border-red-500/50 focus:ring-red-500/40" : "border-white/10 focus:border-[#778D7A]/70 focus:ring-[#778D7A]/40"
                           }`} />
                         <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition">
@@ -428,13 +426,13 @@ export default function AuthPage() {
                 {mode === "register" && (
                   <p className="text-[10px] text-gray-600 leading-relaxed">
                     By creating an account, you agree to our{" "}
-                    <span className="text-purple-400 cursor-pointer hover:underline">Terms of Service</span> and{" "}
-                    <span className="text-purple-400 cursor-pointer hover:underline">Privacy Policy</span>.
+                    <span className="text-[#778D7A] cursor-pointer hover:underline">Terms of Service</span> and{" "}
+                    <span className="text-[#778D7A] cursor-pointer hover:underline">Privacy Policy</span>.
                   </p>
                 )}
 
                 <button type="submit" disabled={loading}
-                  className="w-full mt-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold py-2.5 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(176,38,255,0.3)] hover:shadow-[0_0_30px_rgba(176,38,255,0.5)] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm">
+                  className="w-full mt-1 bg-[#778D7A] hover:bg-[#415A77] text-[#F4F1DE] font-semibold py-2.5 rounded-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm">
                   {loading ? <><Loader2 size={15} className="animate-spin" /> Processing...</> : mode === "login" ? "Sign In to Workspace" : "Create Account"}
                 </button>
               </motion.form>
@@ -449,7 +447,7 @@ export default function AuthPage() {
                   setUser({ id: "507f1f77bcf86cd799439011", name: "Demo User", email: "demo@example.com", token: "demo-token" });
                   router.push("/");
                 }}
-                className="text-xs text-purple-400 hover:text-purple-300 transition font-medium underline underline-offset-4"
+                className="text-xs text-[#778D7A] hover:text-[#D4C4A8] transition font-medium underline underline-offset-4"
               >
                 Continue as Demo User →
               </button>

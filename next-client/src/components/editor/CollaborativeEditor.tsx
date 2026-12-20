@@ -82,6 +82,7 @@ export default function CollaborativeEditor() {
 
   // Socket setup
   useEffect(() => {
+    if (user?.token === "demo-token") return;
     const socket: Socket = io(process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000");
     socketRef.current = socket;
 
@@ -117,10 +118,25 @@ export default function CollaborativeEditor() {
     });
 
     return () => { socket.disconnect(); };
-  }, []);
+  }, [user]);
 
   const saveContent = useCallback((html: string) => {
     if (!activeNoteId || !user?.token) return;
+    if (user.token === "demo-token") {
+      if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+      saveTimeoutRef.current = setTimeout(() => {
+        const saved = localStorage.getItem("livenotes_demo_notes");
+        const demoNotes = saved ? JSON.parse(saved) : notes;
+        const updatedNotes = demoNotes.map((note: typeof notes[number]) =>
+          note._id === activeNoteId
+            ? { ...note, content: html, updatedAt: new Date().toISOString() }
+            : note
+        );
+        localStorage.setItem("livenotes_demo_notes", JSON.stringify(updatedNotes));
+        setNotes(updatedNotes);
+      }, 300);
+      return;
+    }
     if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
     saveTimeoutRef.current = setTimeout(async () => {
       try {
@@ -214,7 +230,7 @@ export default function CollaborativeEditor() {
           suppressContentEditableWarning
           onInput={handleInput}
           spellCheck={settings.spellCheck}
-          data-placeholder="Start typing your futuristic notes here..."
+          data-placeholder="Begin writing..."
           style={{
             fontSize: `${settings.fontSize}px`,
             lineHeight: settings.lineHeight === "normal" ? "1.5" : settings.lineHeight === "relaxed" ? "1.8" : "2.2",

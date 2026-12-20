@@ -50,9 +50,8 @@ export default function Home() {
       {/* Background orbs — hidden in light mode */}
       {!isLight && (
         <>
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/5 rounded-full blur-[200px] pointer-events-none" />
+          <div className="absolute top-[-8%] right-[-4%] w-[420px] h-[420px] bg-[#778D7A]/10 rounded-full blur-[140px] pointer-events-none" />
+          <div className="absolute bottom-[-12%] left-[18%] w-[520px] h-[520px] bg-[#D4C4A8]/8 rounded-full blur-[180px] pointer-events-none" />
         </>
       )}
 
@@ -73,7 +72,7 @@ export default function Home() {
                 placeholder={activeNote ? "Untitled Document" : "Select or create a note..."}
                 disabled={!activeNoteId}
                 style={{ color: isLight ? "var(--text-primary)" : undefined }}
-                className="text-4xl font-bold bg-transparent border-none focus:outline-none w-full text-white placeholder:text-gray-600 focus:placeholder:text-gray-700 transition disabled:opacity-50"
+                className="text-4xl font-serif font-bold bg-transparent border-none focus:outline-none w-full text-[#F4F1DE] placeholder:text-[#D4C4A8]/40 focus:placeholder:text-[#D4C4A8]/60 transition disabled:opacity-50"
               />
             </div>
 

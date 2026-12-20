@@ -29,8 +29,8 @@
 :root,
 html.theme-dark {
   --bg: #0D1B2A;
-  --bg-surface: #1B263B;
-  --bg-elevated: #415A77;
+  --bg-surface: #152438;
+  --bg-elevated: #1B263B;
   --bg-hover: rgba(255,255,255,0.05);
   --bg-glass: rgba(18,18,20,0.4);
   --border: rgba(255,255,255,0.08);
