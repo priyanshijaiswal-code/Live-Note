@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { useAppStore, Note } from "@/store/useAppStore";
 import {
   Search, Star, Hash, Settings, FileText, Plus,
@@ -228,15 +229,15 @@ export default function Sidebar() {
     title, count, open, onToggle, onAdd
   }: { title: string; count?: number; open: boolean; onToggle: () => void; onAdd?: () => void }) => (
     <div className="flex items-center justify-between px-1 mb-1 group">
-      <button onClick={onToggle} className="flex items-center gap-1 text-xs uppercase text-gray-500 font-semibold hover:text-gray-300 transition">
+      <button onClick={onToggle} className="flex flex-1 items-center gap-2 text-xs font-semibold text-[#1B263B] hover:text-[#415A77] transition rounded-md px-2 py-1.5 bg-[#E8DFC9] hover:bg-[#D4C4A8]/60">
         {open ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
         {title}
         {count !== undefined && (
-          <span className="bg-white/10 text-gray-400 py-0.5 px-1.5 rounded text-[10px] ml-1">{count}</span>
+          <span className="bg-[#F4F1DE] text-[#415A77] py-0.5 px-1.5 rounded text-[10px] ml-auto">{count}</span>
         )}
       </button>
       {onAdd && (
-        <button onClick={onAdd} className="opacity-0 group-hover:opacity-100 transition p-0.5 rounded text-gray-500 hover:text-purple-400 hover:bg-white/10">
+        <button onClick={onAdd} title="Add note" className="ml-1 transition p-1 rounded text-[#415A77] hover:text-[#0D1B2A] hover:bg-[#D4C4A8]/70">
           <Plus size={13} />
         </button>
       )}
@@ -258,10 +259,8 @@ export default function Sidebar() {
             {/* Header */}
             <div className={`flex items-center justify-between border-b border-white/5 ${compact ? 'p-3 pb-2' : 'p-4 pb-3'}`}>
               <div className="flex items-center space-x-2.5">
-                <div className="w-7 h-7 rounded-lg bg-[#778D7A] flex items-center justify-center shrink-0">
-                    <span className="font-serif font-bold text-[#F4F1DE] text-sm">N</span>
-                </div>
-                  <h1 className="text-base font-serif font-bold text-[#0D1B2A]">
+                <Image src="/icon.svg" alt="LiveNote" width={30} height={30} className="rounded-lg shrink-0" />
+                <h1 className="text-base font-serif font-bold text-[#0D1B2A]">
                   Live Note
                 </h1>
               </div>
@@ -306,14 +305,14 @@ export default function Sidebar() {
               <div className="space-y-0.5">
                 <button
                   onClick={() => createNote()}
-                  className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-400 hover:text-[#0D1B2A] hover:bg-[#778D7A]/10 hover:border-[#778D7A]/20 border border-transparent transition text-xs font-medium group"
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[#F4F1DE] bg-[#415A77] hover:bg-[#0D1B2A] border border-[#415A77] transition text-xs font-semibold group shadow-sm"
                 >
-                  <Plus size={14} className="group-hover:text-[#415A77] transition" />
+                  <Plus size={14} className="text-[#F4F1DE] transition" />
                   New Note
                 </button>
-                <button className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 border border-transparent transition text-xs font-medium"
+                <button className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[#1B263B] bg-[#E8DFC9] hover:bg-[#D4C4A8]/60 border border-[#1B263B]/10 transition text-xs font-semibold"
                 onClick={() => setSettingsOpen(true)}>
-                <div className="flex items-center gap-2"><Settings size={14} /> Settings</div>
+                <div className="flex items-center gap-2"><Settings size={14} className="text-[#778D7A]" /> Settings</div>
               </button>
               </div>
 
@@ -334,7 +333,7 @@ export default function Sidebar() {
                       className="space-y-0.5 overflow-hidden"
                     >
                       {[{ name: "Personal", count: 3 }, { name: "Work", count: 5 }, { name: "Archive", count: 1 }].map((f) => (
-                        <div key={f.name} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 cursor-pointer transition group">
+                        <div key={f.name} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-[#1B263B] hover:text-[#0D1B2A] hover:bg-[#778D7A]/10 cursor-pointer transition group">
                           <Folder size={13} className="text-[#778D7A] group-hover:text-[#415A77]" />
                           <span className="text-xs flex-1">{f.name}</span>
                           <span className="text-[10px] text-gray-600">{f.count}</span>
@@ -433,7 +432,7 @@ export default function Sidebar() {
             </nav>
 
             {/* Footer - Sign Out */}
-            <div className="p-3 border-t border-white/5 shrink-0">
+            <div className="p-3 border-t border-[#1B263B]/10 shrink-0">
               <button
                 onClick={handleLogout}
                 className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-500 hover:text-red-400 hover:bg-red-500/10 transition text-xs font-medium"
